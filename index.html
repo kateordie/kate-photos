@@ -30,33 +30,19 @@
 				<!-- Main -->
 					<div id="main">
 						<script>
-							for(let i = 50; i > 0; i--)
-						{
-							var http = new XMLHttpRequest();
-							if(i<10)
-								http.open('HEAD', "images/thumbs/0" + i + ".jpg", false);
-							else
-								http.open('HEAD', "images/thumbs/" + i + ".jpg", false);
-							http.send();
-							console.log("main" + i);
-							if (http.status === 200) {
-								const currentDiv = document.getElementById("main");
-								const newArticle = currentDiv.appendChild(document.createElement("article"));
-								newArticle.setAttribute("class", "thumb");
-								const newLink = newArticle.appendChild(document.createElement("a"));
-								if(i<10)
-									newLink.setAttribute("href", "images/fulls/0" + i + ".jpg");
-								else
-									newLink.setAttribute("href", "images/fulls/" + i + ".jpg");
-								newLink.setAttribute("class", "image");
-								const newImg = newLink.appendChild(document.createElement("img"));
-								if(i<10)
-									newImg.setAttribute("src", "images/thumbs/0" + i + ".jpg");
-								else
-									newImg.setAttribute("src", "images/thumbs/" + i + ".jpg");
-							}
-						}
+							// Update this number when you add photos.
+							// Photos are named 01.jpg, 02.jpg, ... in both images/thumbs and images/fulls.
+							const photoCount = 29;
+							const main = document.getElementById("main");
 
+							// Newest (highest number) first.
+							for (let i = photoCount; i > 0; i--) {
+								const name = String(i).padStart(2, "0") + ".jpg";
+								const article = document.createElement("article");
+								article.className = "thumb";
+								article.innerHTML = `<a href="images/fulls/${name}" class="image"><img src="images/thumbs/${name}" alt="" /></a>`;
+								main.appendChild(article);
+							}
 						</script>
 					</div>
 
