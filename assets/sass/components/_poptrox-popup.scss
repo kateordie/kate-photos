@@ -6,6 +6,15 @@
 
 /* Poptrox Popup */
 
+	/* Stop the page behind an open photo from scrolling on touch screens. */
+	@media (pointer: coarse) {
+
+		body.modal-active {
+			overflow: hidden;
+		}
+
+	}
+
 	.poptrox-overlay {
 		-webkit-tap-highlight-color: rgba(255,255,255,0);
 	}

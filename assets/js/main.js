@@ -270,6 +270,10 @@
 				windowMargin: 50
 			});
 
+			// Poptrox cancels all touch movement on its overlay, which blocks pinch-to-zoom on open photos.
+			// (main.css stops the page behind from scrolling instead.)
+				$('.poptrox-overlay').off('touchmove');
+
 			// Hack: Set margins to 0 when 'xsmall' activates.
 				breakpoints.on('<=xsmall', function() {
 					$main[0]._poptrox.windowMargin = 0;
