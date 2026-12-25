@@ -6,13 +6,9 @@
 
 /* Poptrox Popup */
 
-	/* Stop the page behind an open photo from scrolling on touch screens. */
-	@media (pointer: coarse) {
-
-		body.modal-active {
-			overflow: hidden;
-		}
-
+	/* PhotoSwipe: never stretch a photo, even if its thumbnail hasn't loaded yet. */
+	.pswp__img {
+		object-fit: contain;
 	}
 
 	.poptrox-overlay {

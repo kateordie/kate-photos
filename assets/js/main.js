@@ -236,51 +236,31 @@
 
 			});
 
-		// Poptrox.
-			$main.poptrox({
-				baseZIndex: 20000,
-				caption: function($a) {
-
-					var s = '';
-
-					$a.nextAll().each(function() {
-						s += this.outerHTML;
-					});
-
-					return s;
-
-				},
-				fadeSpeed: 300,
-				onPopupClose: function() { $body.removeClass('modal-active'); },
-				onPopupOpen: function() { $body.addClass('modal-active'); },
-				overlayOpacity: 0,
-				popupBlankCaptionText: '',
-				popupCloserText: '',
-				popupHeight: 150,
-				popupLoaderText: '',
-				popupSpeed: 300,
-				popupWidth: 150,
-				selector: '.thumb > a.image',
-				usePopupCaption: true,
-				usePopupCloser: true,
-				usePopupDefaultStyling: false,
-				usePopupForceClose: true,
-				usePopupLoader: true,
-				usePopupNav: true,
-				windowMargin: 50
+		// Photo viewer (PhotoSwipe).
+			var lightbox = new PhotoSwipeLightbox({
+				gallery: '#main',
+				children: '.thumb > a.image',
+				pswpModule: PhotoSwipe,
+				bgOpacity: 0.95,
+				showHideAnimationType: 'fade'
 			});
 
-			// Poptrox cancels all touch movement on its overlay, which blocks pinch-to-zoom on open photos.
-			// (main.css stops the page behind from scrolling instead.)
-				$('.poptrox-overlay').off('touchmove');
+			// PhotoSwipe needs each photo's size. Full-size photos are 2400px on the long side
+			// and the same shape as their thumbnails, so work it out from the thumbnail.
+				lightbox.addFilter('itemData', function(itemData) {
 
-			// Hack: Set margins to 0 when 'xsmall' activates.
-				breakpoints.on('<=xsmall', function() {
-					$main[0]._poptrox.windowMargin = 0;
+					var img = itemData.element && itemData.element.querySelector('img'),
+						w = (img && img.naturalWidth) || 1,
+						h = (img && img.naturalHeight) || 1,
+						scale = 2400 / Math.max(w, h);
+
+					itemData.width = Math.round(w * scale);
+					itemData.height = Math.round(h * scale);
+
+					return itemData;
+
 				});
 
-				breakpoints.on('>xsmall', function() {
-					$main[0]._poptrox.windowMargin = 50;
-				});
+			lightbox.init();
 
 })(jQuery);
